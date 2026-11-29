@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinker Tumble Works — Physics Sandbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand">
+        <div class="brand-mark">TTW</div>
+        <div>
+          <h1>Tinker Tumble Works</h1>
+          <p>Build it. Launch it. Watch it tumble.</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <label class="field">
+          <span>Challenge</span>
+          <select id="challenge-select"></select>
+        </label>
+        <label class="field">
+          <span>Preset</span>
+          <select id="preset-select"></select>
+        </label>
+        <button id="load-preset" type="button">Load preset</button>
+        <button id="pause-button" type="button">Pause</button>
+        <button id="clear-button" type="button">Clear parts</button>
+      </div>
+    </header>
+
+    <main id="layout">
+      <aside id="toolbar" aria-label="Build toolbar">
+        <h2>Build tools</h2>
+        <div id="tool-list"></div>
+        <h2>Material</h2>
+        <div id="material-list"></div>
+        <label class="toggle">
+          <input id="snap-toggle" type="checkbox" checked>
+          <span>Snap to grid</span>
+        </label>
+        <label class="toggle">
+          <input id="trail-toggle" type="checkbox" checked>
+          <span>Motion trails</span>
+        </label>
+        <label class="toggle">
+          <input id="sound-toggle" type="checkbox" checked>
+          <span>Impact sounds</span>
+        </label>
+      </aside>
+
+      <section id="stage-panel">
+        <canvas id="game-canvas" width="980" height="620"></canvas>
+        <div id="status-strip">
+          <div>
+            <strong id="challenge-name">Free play</strong>
+            <span id="challenge-progress">Build anything.</span>
+          </div>
+          <div id="part-count">0 parts</div>
+        </div>
+      </section>
+
+      <aside id="side-panel">
+        <h2>Workshop controls</h2>
+        <label class="slider-field">
+          <span>Gravity <output id="gravity-output">1.0×</output></span>
+          <input id="gravity-slider" type="range" min="0" max="2" step="0.1" value="1">
+        </label>
+        <label class="slider-field">
+          <span>Simulation speed <output id="speed-output">1.0×</output></span>
+          <input id="speed-slider" type="range" min="0.2" max="2" step="0.1" value="1">
+        </label>
+        <div class="button-row">
+          <button id="slow-button" type="button">Slow motion</button>
+          <button id="shake-button" type="button">Shake test</button>
+        </div>
+        <div class="button-row">
+          <button id="launch-button" type="button">Launch a ball</button>
+          <button id="reset-button" type="button">Reset scene</button>
+        </div>
+
+        <h2>How to play</h2>
+        <ul class="help-list">
+          <li><strong>Mouse:</strong> place, drag, pin, rod, erase.</li>
+          <li><strong>R:</strong> rotate the placement ghost.</li>
+          <li><strong>Q / E:</strong> rotate a held part.</li>
+          <li><strong>A / D:</strong> drive motor wheels.</li>
+          <li><strong>Space:</strong> pause or resume.</li>
+          <li><strong>1–9:</strong> quick-select tools.</li>
+        </ul>
+        <div id="tool-hint" class="hint-box">Pick a tool and start building.</div>
+
+        <h2>Build ideas</h2>
+        <ul class="help-list">
+          <li>Pin two motor wheels to a plank to make a cart.</li>
+          <li>Join planks with rods; hard impacts can snap them.</li>
+          <li>Ice slides, rubber bounces, steel weighs things down.</li>
+          <li>Use the shake test to see if a tower survives.</li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="game-main.js"></script>
+</body>
+</html>
